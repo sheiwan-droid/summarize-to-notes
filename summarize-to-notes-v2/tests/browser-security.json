@@ -1,0 +1,10 @@
+{
+  "title": "安全測試 <script>alert('title')</script>",
+  "source_name": "測試來源",
+  "source_url": "javascript:alert('url')",
+  "one_liner": "確認 <img src=x onerror=alert('body')> 作為文字呈現。",
+  "key_points": ["第一點", "第二點", "第三點"],
+  "sections": [{"heading":"驗收內容","body":["安全的摘要文字。"]}],
+  "default_mode": "source",
+  "original_text": "原文第一行\n<script>alert('original')</script> & 特殊字元\n原文最後一行"
+}
