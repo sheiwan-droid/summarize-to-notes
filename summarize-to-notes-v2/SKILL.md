@@ -7,7 +7,7 @@ description: 將可讀取的文章、PDF、文件或 YouTube 影片整理成含�
 
 將可取得的文件、文章或 YouTube 影片內容做成可離線閱讀的 HTML 筆記。不得猜測讀不到的內容，也不得規避登入、付費牆或存取限制。影片依 [YouTube 影片流程](references/youtube.md) 取得可用內容並標示讀取範圍。
 
-1. 取得來源並判斷語言與完整性；若只能讀到部分內容，明確標示。需要來源取得與保存規則時，讀取 [工作流程](references/workflow.md)。
+1. 取得來源並依 [工作流程](references/workflow.md) 確認完整性與保存權限；來源不完整或完整性無法確認時停止並回報，不輸出部分筆記。
 2. 依 [摘要方法](references/summary-method.md) 辨識全文的核心主張、論證與限制，再依 [內容契約](references/content-contract.md) 建立 JSON；採快速掌握、深入理解、學習複習及原文查閱四層，選用有助理解的圖表。
-3. 從本 `SKILL.md` 所在目錄執行 `python scripts/build_note.py <content.json> <output.html>`；路徑有空格時加引號。取得且允許保存的完整原文以 `--original-file <原文檔>` 直接交給 Python，不由模型重寫；否則以 `original_status` 說明原因。
+3. 將來源完整性與保存權限記入來源紀錄，執行 `python scripts/build_from_source.py <source.json> <content.json> <output.html>`；詳見 [工作流程](references/workflow.md)。原文由程式直接讀取，不能由 AI 重寫。來源判定由代理人負責，程式不會自動證明內容完整。
 4. 依 [檢查清單](references/quality-check.md) 驗證並交付 HTML。
