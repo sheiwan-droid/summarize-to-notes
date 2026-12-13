@@ -20,7 +20,7 @@ class ManualPackageTests(unittest.TestCase):
             with zipfile.ZipFile(skill_zip) as skill, zipfile.ZipFile(plugin_zip) as plugin:
                 self.assertIsNone(skill.testzip())
                 self.assertIsNone(plugin.testzip())
-                for rel in ('SKILL.md', 'references/content-contract.md', 'references/source-input.md', 'scripts/build_note.py', 'scripts/build_from_source.py', 'scripts/extract_document.py', 'requirements.txt'):
+                for rel in ('SKILL.md', 'references/content-contract.md', 'references/source-input.md', 'references/youtube.md', 'scripts/build_note.py', 'scripts/build_from_source.py', 'scripts/extract_document.py', 'scripts/check_youtube_source.py', 'requirements.txt'):
                     self.assertEqual(skill.read(f'{NAME}/{rel}'),
                                      plugin.read(f'{NAME}/skills/{NAME}/{rel}'))
                 self.assertIn(f'{NAME}/plugin.json', plugin.namelist())

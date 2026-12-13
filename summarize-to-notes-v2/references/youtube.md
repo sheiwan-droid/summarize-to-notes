@@ -9,6 +9,14 @@
 5. **製作 HTML**：`source_type` 標示 YouTube 影片，`source_url` 保留原影片網址，`notice` 說明使用的來源（字幕、音訊、畫面）、語言、是否自動生成以及已知缺漏。依內容準備段落、圖解、單字或測驗；不要求沒有意義的欄位。
 6. **逐字稿與原文**：影片本身不是文字原文；必要內容完整且確認完整性後，依工作流程記錄來源與保存權限，使用 `build_from_source.py` 產生筆記。不可將模型的轉寫、翻譯或摘要冒充直接取得的完整原文。必要內容不完整時停止；內容完整但權限不明時不附原文，並保留來源連結與原因。
 
+## 瀏覽器逐字稿檢查
+
+當前環境若提供 YouTube 逐字稿匯出工具，可在影片頁面取得其原始文字檔；廣告播放、登入或字幕不可用時依實際狀態處理，不可把影片網址當成影片檔傳給只接受本機檔案的影片工具。匯出檔不保證完整：匯出的時間戳可能只涵蓋畫面中一部分。
+
+對 `YouTube transcript` 格式的匯出檔，建立驗證 JSON：`duration_seconds` 為實際確認的影片秒數；`coverage_confirmed` 必須為 `true`，且 `coverage_evidence` 說明完整性核對依據；`visual_required` 為布林值、`visual_assessment_evidence` 解釋如何判斷畫面是否必要；必要時 `visuals_confirmed` 必須為 `true` 且 `visual_evidence` 說明已檢查畫面的範圍；`save_permission` 為 `allowed`、`denied` 或 `unknown`。執行 `python scripts/check_youtube_source.py <網址> <逐字稿檔> <驗證.json>`；成功回傳可供 `build_from_source.py` 使用的來源紀錄，並列出逐字稿實際出現的時間戳。若開頭或結尾與影片相差超過 15 秒，工具保守停止，不能以靜音或片尾推測完整；如需要處理這種情況，先取得其他可供完整核對的來源。這是擷取檢查而非精確的完整性證明：中途缺漏、字幕錯誤與視覺重要性仍需實際核對，不能僅靠尾端時間戳推定完整。
+
+摘要中的時間只能使用來源紀錄所列、並以原逐字稿核對的時間；不得由模型猜測時間。來源紀錄中的 `visuals_confirmed` 只反映輸入的人工判定，不代表工具本身看過影片；HTML 必須明確標示資訊來自逐字稿或已實際檢視的畫面及其範圍。完整性無法確認時，不可將紀錄寫成 `complete`。
+
 YouTube 的「顯示逐字稿」適用於有字幕的影片，實際可用性依影片與介面而異。官方 `captions.download` API 需要編輯字幕權限，不是任何公開影片通用的下載管道。
 
 參考：[YouTube 查看影片逐字稿](https://support.google.com/youtube/answer/15930243)、[YouTube captions.download](https://developers.google.com/youtube/data/reference/rest/v3/captions/download)。
