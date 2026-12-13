@@ -20,7 +20,7 @@ class ManualPackageTests(unittest.TestCase):
             with zipfile.ZipFile(skill_zip) as skill, zipfile.ZipFile(plugin_zip) as plugin:
                 self.assertIsNone(skill.testzip())
                 self.assertIsNone(plugin.testzip())
-                for rel in ('SKILL.md', 'references/content-contract.md', 'scripts/build_note.py', 'scripts/build_from_source.py'):
+                for rel in ('SKILL.md', 'references/content-contract.md', 'references/source-input.md', 'scripts/build_note.py', 'scripts/build_from_source.py', 'scripts/extract_document.py', 'requirements.txt'):
                     self.assertEqual(skill.read(f'{NAME}/{rel}'),
                                      plugin.read(f'{NAME}/skills/{NAME}/{rel}'))
                 self.assertIn(f'{NAME}/plugin.json', plugin.namelist())
@@ -31,7 +31,7 @@ class ManualPackageTests(unittest.TestCase):
                                   str(installed / 'examples/demo-content.json'), str(result)],
                                  capture_output=True)
             self.assertEqual(run.returncode, 0, run.stderr)
-            self.assertEqual(result.read_bytes(), (ROOT / 'demo-note.html').read_bytes())
+            self.assertEqual(result.read_text(encoding='utf-8'), (ROOT / 'demo-note.html').read_text(encoding='utf-8'))
             before = skill_zip.read_bytes()
             self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
             self.assertEqual(skill_zip.read_bytes(), before)

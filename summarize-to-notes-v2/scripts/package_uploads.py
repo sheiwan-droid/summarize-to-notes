@@ -26,6 +26,8 @@ def package(output):
                 z.write(ROOT / rel, Path(NAME) / rel)
             z.write(ROOT / 'scripts' / 'build_note.py', Path(NAME) / 'scripts' / 'build_note.py')
             z.write(ROOT / 'scripts' / 'build_from_source.py', Path(NAME) / 'scripts' / 'build_from_source.py')
+            z.write(ROOT / 'scripts' / 'extract_document.py', Path(NAME) / 'scripts' / 'extract_document.py')
+            z.write(ROOT / 'requirements.txt', Path(NAME) / 'requirements.txt')
         with zipfile.ZipFile(skill_archive) as z:
             if z.testzip() is not None:
                 raise ValueError('skill ZIP integrity check failed')

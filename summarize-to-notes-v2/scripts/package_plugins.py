@@ -25,6 +25,7 @@ def build(output):
     skill = plugin / 'skills' / NAME
     skill.mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / 'SKILL.md', skill / 'SKILL.md')
+    shutil.copy2(ROOT / 'requirements.txt', skill / 'requirements.txt')
     (plugin / 'README.md').write_text(
         '# Summarize to Notes V2 Plugin\n\n'
         '此 Plugin 以單一 Skill 產生可離線閱讀的互動式 HTML 筆記，包含分層閱讀、圖表、單字、測驗、原文查閱與列印。'
