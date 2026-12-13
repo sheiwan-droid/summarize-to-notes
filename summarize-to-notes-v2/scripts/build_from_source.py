@@ -56,6 +56,21 @@ def main():
         if not isinstance(data.get('source_name'), str) or not data['source_name'].strip():
             raise ValueError('必須提供來源名稱')
         build_note.validate(data)
+        if manifest.get('source_kind') == 'podcast':
+            origin = manifest.get('transcript_origin')
+            if origin not in ('source', 'ai'):
+                raise ValueError('Podcast 必須標示逐字稿來源')
+            speakers = manifest.get('speakers')
+            uncertain = manifest.get('uncertain_segments')
+            for field, value in (('speakers', speakers), ('uncertain_segments', uncertain)):
+                if not isinstance(value, list) or any(not isinstance(item, str) or not item.strip() for item in value):
+                    raise ValueError(f'{field} 必須是字串陣列')
+            data['original_label'] = 'AI 轉錄（可能有辨識錯誤，預設收合）' if origin == 'ai' else '來源逐字稿（預設收合）'
+            details = 'Podcast 逐字稿類型：' + ('AI 轉錄，可能有辨識錯誤。' if origin == 'ai' else '來源逐字稿。')
+            details += ' 講者：' + ('、'.join(speakers) if speakers else '未確認') + '。'
+            if uncertain:
+                details += ' 不確定內容：' + '；'.join(uncertain) + '。'
+            data['notice'] = (data.get('notice', '') + ' ' + details).strip()
         if permission == 'allowed':
             data['original_text'] = original
         else:

@@ -28,6 +28,9 @@ def package(output):
             z.write(ROOT / 'scripts' / 'build_from_source.py', Path(NAME) / 'scripts' / 'build_from_source.py')
             z.write(ROOT / 'scripts' / 'extract_document.py', Path(NAME) / 'scripts' / 'extract_document.py')
             z.write(ROOT / 'scripts' / 'check_youtube_source.py', Path(NAME) / 'scripts' / 'check_youtube_source.py')
+            z.write(ROOT / 'scripts' / 'check_podcast_source.py', Path(NAME) / 'scripts' / 'check_podcast_source.py')
+            z.write(ROOT / 'scripts' / 'transcribe_podcast.py', Path(NAME) / 'scripts' / 'transcribe_podcast.py')
+            z.write(ROOT / 'requirements-podcast-asr.txt', Path(NAME) / 'requirements-podcast-asr.txt')
             z.write(ROOT / 'requirements.txt', Path(NAME) / 'requirements.txt')
         with zipfile.ZipFile(skill_archive) as z:
             if z.testzip() is not None:

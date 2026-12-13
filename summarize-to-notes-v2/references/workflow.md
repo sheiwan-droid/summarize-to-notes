@@ -2,7 +2,7 @@
 
 ## 來源
 
-支援文章、PDF、Word、Excel、純文字與 YouTube 影片連結。影片優先參照 [YouTube 影片流程](youtube.md)。先使用目前環境可用的讀取工具；需要登入、付費、CAPTCHA 或只能取得標題時，要求使用者提供可讀內容，不得臆測。
+支援文章、PDF、Word、Excel、純文字、YouTube 影片與 Podcast。影片參照 [YouTube 影片流程](youtube.md)，Podcast 參照 [Podcast 流程](podcast.md)。先使用目前環境可用的讀取工具；需要登入、付費、CAPTCHA 或只能取得標題時，要求使用者提供可讀內容，不得臆測。
 
 完整性與保存權限分開判斷。來源未完整取得或無法確認完整性時，停止且不產生 HTML。完整取得後建立來源紀錄 JSON：`status` 為 `complete`、`evidence` 記錄具體判定依據、`source_file` 為既有來源文字檔路徑（相對來源紀錄或絕對路徑），或 `-` 代表由標準輸入直接傳入 UTF-8 來源文字，`save_permission` 為 `allowed`、`denied` 或 `unknown`。只在確實有權保存完整原文時使用 `allowed`；其他情況用 `denied` 或 `unknown`，可製作筆記但不附原文，且不得為了處理而未經允許另存完整原文。
 
