@@ -2,7 +2,9 @@
 
 必要欄位：`title`、`one_liner`、3 至 6 筆 `key_points`、至少一筆 `sections`。每個 section 含 `heading`，以及 `body` 或 `bullets`；兩者均須為字串陣列，至少一者不可為空，例如 `"body": ["段落文字"]`，不可填入單一字串。可選：`source_url`、`source_name`、`source_type`、`source_lang`、`notice`、`default_mode`。
 
-`sections` 可含 `id`（安全英數與連字號）。`vocab` 的每筆可含 `en`、`ja`、`zh`、`ja_reading`、`short`、`detail_zh`、`example`。
+以 `source_lang` 標示來源語言（例如 `en`、`en-US`、`ja`、`zh`）。英文或日文來源預設顯示提供的 `vocab`；其他或未知語言預設不顯示。如使用者明確要求顯示或隱藏，可設定 `include_vocab` 為 `true` 或 `false`。
+
+`sections` 可含 `id`（安全英數與連字號）。`vocab` 的每筆可含 `en`、`ja`、`zh`、`ja_reading`、`short`、`detail_zh`、`example`。例句須用 `example_origin` 標示 `source`（確實逐字來自原文）或 `learning`（自編學習例句）；舊資料或無法確認時可使用 `unknown` 或省略，會顯示來源未標明。不可將自編例句標為來源例句。字典連結依詞彙建立並在讀者點擊時連線，離線仍可閱讀筆記內的內容。
 
 `quiz` 的每筆為 `{ "question": "", "answer": "", "choices": ["..."], "correct_index": 0 }`；choices 可省略以提供自由作答；correct_index 為可選的零起始正解索引，沒有提供時不自動判對錯，顯示參考答案供自行核對。`diagrams` 是陣列，每筆使用：
 

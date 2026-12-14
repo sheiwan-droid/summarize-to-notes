@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a self-contained, safely escaped V2 study note from JSON."""
 import argparse, html, json, math, os, re, sys, tempfile
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from pathlib import Path
 
 ALLOWED_TYPES = {"flow", "causal", "timeline", "concept", "data", "hierarchy"}
@@ -28,6 +28,7 @@ def validate(d):
     if not isinstance(d, dict): fail("root must be an object")
     for key in ("source_url", "source_name", "source_type", "source_lang", "notice", "original_text", "original_status", "original_label", "default_mode"):
         if key in d and not isinstance(d[key], str): fail(f"{key} must be a string")
+    if "include_vocab" in d and not isinstance(d["include_vocab"], bool): fail("include_vocab must be a boolean")
     for key in ("diagrams", "quiz", "vocab"):
         if key in d and not isinstance(d[key], list): fail(f"{key} must be an array")
     if 'diagram' in d:
@@ -124,6 +125,8 @@ def validate(d):
         if not isinstance(v, dict): fail(f"vocab[{i}] must be an object")
         for key in ("en", "ja", "zh", "ja_reading", "short", "detail_zh", "example"):
             if key in v and not isinstance(v[key], str): fail(f"vocab[{i}].{key} must be a string")
+        if 'example_origin' in v and v['example_origin'] not in ('source', 'learning', 'unknown'): fail(f'vocab[{i}].example_origin is invalid')
+        if 'example_origin' in v and not v.get('example', '').strip(): fail(f'vocab[{i}].example_origin requires an example')
     if not isinstance(d.get("original_text", ""), str): fail("original_text must be a string")
 
 def source(d):
@@ -180,12 +183,31 @@ def legacy_blocks(d):
     if d.get('actions'): parts.append('<section class="deep"><h2>行動建議</h2><ul>'+''.join(f'<li>{inline(x)}</li>' for x in d['actions'])+'</ul></section>')
     return ''.join(parts)
 def vocab(d):
+    # A deliberate override supports non-English/Japanese sources on request.
+    language = d.get('source_lang', '').lower().replace('_', '-').split('-')[0]
+    if not d.get('include_vocab', language in ('en', 'ja')):
+        return ''
     rows=[]
-    for index, v in enumerate(d.get("vocab",[])):
-        if not isinstance(v,dict): continue
-        cells=''.join(('<td>'+esc(v.get('zh',''))+'</td>') if lang == 'zh' else (f'<td><button type="button" class="say" data-lang="{lang}" data-text="{esc(v.get(lang,""))}"'+(' disabled' if not v.get(lang) else '')+f'>{esc(v.get(lang,""))}</button>'+('<small>'+esc(v['ja_reading'])+'</small>' if lang=='ja' and v.get('ja_reading') else '')+'</td>') for lang in ('en','ja','zh'))
-        rows.append(f'<tr class="vrow"><td><button type="button" class="vexpand" aria-expanded="false" aria-controls="vdetail-{index}" aria-label="展開或收合詳細解釋">＋</button></td>{cells}<td>{inline(v.get("short",""))}</td></tr><tr id="vdetail-{index}" class="vdetail" hidden><td colspan="5"><b>中文解釋：</b>{inline(v.get("detail_zh",v.get("zh","")))}<br><b>例句：</b>{esc(v.get("example",""))}</td></tr>')
-    return "" if not rows else '<section class="study"><h2>英日中單字與例句</h2><p>點英文或日文播放發音並展開解釋；＋只展開解釋。</p><p id="speech-status" role="status" aria-live="polite"></p><div class="scroll"><table><thead><tr><th>詳情</th><th>英文</th><th>日文</th><th>中文</th><th>簡短解釋</th></tr></thead><tbody>'+"".join(rows)+"</tbody></table></div></section>"
+    for index, v in enumerate(d.get('vocab', [])):
+        cells=[]
+        for lang in ('en', 'ja', 'zh'):
+            term = v.get(lang, '')
+            if lang == 'zh':
+                cells.append('<td>' + esc(term) + '</td>')
+                continue
+            reading = '<small>' + esc(v['ja_reading']) + '</small>' if lang == 'ja' and v.get('ja_reading') else ''
+            button = f'<button type="button" class="say" data-lang="{lang}" data-text="{esc(term)}"' + (' disabled' if not term else '') + f'>{esc(term)}</button>'
+            if term.strip():
+                base = 'https://dictionary.cambridge.org/us/search/english/direct/?q=' if lang == 'en' else 'https://jisho.org/search/'
+                url = base + quote(term, safe='')
+                label = '查英文詞典' if lang == 'en' else '查日文字典'
+                button += f' <a class="dictionary" href="{esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="{label}：{esc(term)}">{label} ↗</a>'
+            cells.append('<td>' + button + reading + '</td>')
+        labels = {'source': '來源例句', 'learning': '學習例句', 'unknown': '例句（來源未標明）'}
+        example = v.get('example', '')
+        example_html = ('<br><b>' + labels[v.get('example_origin', 'unknown')] + '：</b>' + esc(example)) if example else ''
+        rows.append(f'<tr class="vrow"><td><button type="button" class="vexpand" aria-expanded="false" aria-controls="vdetail-{index}" aria-label="展開或收合詳細解釋">＋</button></td>{"".join(cells)}<td>{inline(v.get("short", ""))}</td></tr><tr id="vdetail-{index}" class="vdetail" hidden><td colspan="5"><b>中文解釋：</b>{inline(v.get("detail_zh", v.get("zh", "")))}{example_html}</td></tr>')
+    return "" if not rows else '<section class="study"><h2>英日中單字與例句</h2><p>點英文或日文播放發音並展開解釋；＋只展開解釋。字典連結須連網，僅在點擊時開啟。</p><p id="speech-status" role="status" aria-live="polite"></p><div class="scroll"><table><thead><tr><th>詳情</th><th>英文</th><th>日文</th><th>中文</th><th>簡短解釋</th></tr></thead><tbody>'+"".join(rows)+"</tbody></table></div></section>"
 def quiz(d):
     items=[]
     for i,q in enumerate(d.get("quiz",[])):
