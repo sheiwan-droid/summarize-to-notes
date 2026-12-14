@@ -345,8 +345,43 @@ let printDetails=null;function preparePrint(scope){if(printDetails!==null)return
     }</style>'''
     page = page.replace('</head>', reference_style + '</head>')
     ui_script = '''<script>function jumpTo(section){if(!section)return;const offset=document.querySelector('nav').getBoundingClientRect().height+20;window.scrollTo({top:Math.max(0,window.scrollY+section.getBoundingClientRect().top-offset),behavior:'smooth'})}function resetDirectory(){const select=document.getElementById('toc-select');select.value='';select.style.width='';select.style.maxWidth=''}document.getElementById('font-smaller').addEventListener('click',()=>{let n=parseFloat(getComputedStyle(root).fontSize);root.style.fontSize=Math.max(12,n-1)+'px'});document.getElementById('toc-select').addEventListener('change',function(){if(!this.value)return;document.querySelector('[data-mode="study"]').click();jumpTo(document.getElementById(this.value))});document.querySelector('[data-mode="source"]').addEventListener('click',()=>{resetDirectory();const original=document.querySelector('#original details');if(original)original.open=true;jumpTo(document.getElementById('original'))});document.querySelectorAll('.toc a').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();const select=document.getElementById('toc-select');select.value=link.getAttribute('href').slice(1);select.dispatchEvent(new Event('change'))}));</script>'''
-    ui_script += '''<script>document.getElementById('toc-select').addEventListener('change',function(){if(this.value){this.style.width='auto';this.style.maxWidth='min(90vw, 24rem)'}});document.querySelector('[data-mode="study"]').addEventListener('click',e=>{if(e.isTrusted){resetDirectory();window.scrollTo({top:0,behavior:'smooth'})}});document.getElementById('theme').onclick=()=>root.dataset.theme='dark';document.getElementById('theme-light').onclick=()=>root.dataset.theme='';</script>'''
-    return page.replace('</body>', ui_script + '</body>')
+    ui_script += '''<script>document.getElementById('toc-select').addEventListener('change',function(){if(this.value){this.style.width='auto';this.style.maxWidth='min(45vw, 24rem)'}});document.querySelector('[data-mode="study"]').addEventListener('click',e=>{if(e.isTrusted){resetDirectory();window.scrollTo({top:0,behavior:'smooth'})}});document.getElementById('theme').onclick=()=>root.dataset.theme='dark';document.getElementById('theme-light').onclick=()=>root.dataset.theme='';</script>'''
+    # Issue 16: the selected C magazine layout, with a dark default and persistent preferences.
+    magazine_style = """<style>@media screen{
+      main{max-width:820px}
+      header{background:transparent;color:var(--fg);border-radius:0;padding:22px 4px 10px;border:0;border-bottom:3px solid var(--accent);box-shadow:none}
+      header h1{font-size:clamp(1.5rem,4vw,2rem);line-height:1.3}
+      header .source,header .source a{color:var(--accent)}
+      main>section:not(.quick):not(.toc){border:0;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none;background:transparent;padding:18px 4px}
+      main>.quick{border-radius:6px;padding:15px 18px}
+      main>.toc{background:transparent;box-shadow:none}
+      nav{isolation:isolate}nav:focus-within{z-index:20}
+      @media(max-width:700px){main{padding:10px 12px 28px}header h1{font-size:1.5rem}main>section:not(.quick):not(.toc){padding:15px 4px}nav{max-height:none;overflow:visible}nav select{max-width:min(45vw,11rem)}}
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    }</style>"""
+    page = page.replace('</head>', magazine_style + '</head>')
+    preferences = """<script>
+    (()=>{
+      const key='summarize-to-notes-v2-preferences';
+      function load(){try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){return {}}}
+      function save(){try{localStorage.setItem(key,JSON.stringify({theme:root.dataset.theme||'light',font:parseFloat(getComputedStyle(root).fontSize)}))}catch(e){}}
+      const prefs=load();root.dataset.theme=prefs.theme==='light'?'':'dark';
+      if(Number.isFinite(prefs.font)&&prefs.font>=12&&prefs.font<=26)root.style.fontSize=prefs.font+'px';
+      ['font','font-smaller','theme','theme-light'].forEach(id=>document.getElementById(id).addEventListener('click',save));
+      const select=document.getElementById('toc-select');
+      const targets=Array.from(select.options).filter(option=>option.value).map(option=>document.getElementById(option.value)).filter(Boolean);
+      let frame=0,lockUntil=0;
+      function sync(){frame=0;if(root.classList.contains('mode-source')){select.value='';return}if(Date.now()<lockUntil)return;
+        const line=document.querySelector('nav').getBoundingClientRect().bottom+24;
+        let current='';for(const el of targets){if(el.getBoundingClientRect().top<=line)current=el.id;else break}select.value=current;
+      }
+      function queue(){if(!frame)frame=requestAnimationFrame(sync)}
+      select.addEventListener('change',()=>{lockUntil=Date.now()+1000;setTimeout(queue,1050)});
+      document.querySelector('[data-mode="study"]').addEventListener('click',e=>{if(e.isTrusted){lockUntil=0;queue()}});
+      document.querySelector('[data-mode="source"]').addEventListener('click',()=>{lockUntil=0;select.value=''});
+      window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);queue();
+    })();</script>"""
+    return page.replace('</body>', ui_script + preferences + '</body>')
 def main():
     p=argparse.ArgumentParser();p.add_argument("content_json");p.add_argument("output_html");p.add_argument("--original-file", help="UTF-8 full source text, only when saving is permitted");a=p.parse_args()
     try:
