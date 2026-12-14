@@ -26,6 +26,7 @@ def package(output):
                 z.write(ROOT / rel, Path(NAME) / rel)
             z.write(ROOT / 'scripts' / 'build_note.py', Path(NAME) / 'scripts' / 'build_note.py')
             z.write(ROOT / 'scripts' / 'build_from_source.py', Path(NAME) / 'scripts' / 'build_from_source.py')
+            z.write(ROOT / 'scripts' / 'build_multiple.py', Path(NAME) / 'scripts' / 'build_multiple.py')
             z.write(ROOT / 'scripts' / 'extract_document.py', Path(NAME) / 'scripts' / 'extract_document.py')
             z.write(ROOT / 'scripts' / 'check_youtube_source.py', Path(NAME) / 'scripts' / 'check_youtube_source.py')
             z.write(ROOT / 'scripts' / 'check_podcast_source.py', Path(NAME) / 'scripts' / 'check_podcast_source.py')
