@@ -13,7 +13,7 @@
 
 ## ChatGPT
 
-- 先前版本曾實測上傳安裝及新對話呼叫，不能推定此新版已通過。2026-12-17 在已登入的 Chrome 找到 Plugins → Add → Upload plugin archive，但自動選取本機 ZIP 時擴充功能要求啟用「允許存取檔案網址」。新版的實際上傳、安裝、發現與新對話產生 HTML 待完成。
+- 使用者手動以 Upload new version 上傳新版 Plugin ZIP；ChatGPT 顯示版本 0.2.0，Skill 說明與新版一致。以 Try in chat 開啟的新對話回報已讀取 Skill、參考資料及部分程式碼，並以替代程式產生 HTML。對話明確回報 Python 環境找不到 Plugin 實體檔案，沒有執行套件內 `build_from_source.py` 或 `build_note.py`；本版正式產生器的端到端測試尚未通過。詳見測試對話 https://chatgpt.com/c/6b234b53-0554-83ee-9129-262a2b7fe9ef 。
 
 ## Claude
 
