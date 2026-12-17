@@ -6,7 +6,7 @@
 
 `sections` 可含 `id`（安全英數與連字號）。`vocab` 的每筆可含 `en`、`ja`、`zh`、`ja_reading`、`short`、`detail_zh`、`example`。例句須用 `example_origin` 標示 `source`（確實逐字來自原文）或 `learning`（自編學習例句）；舊資料或無法確認時可使用 `unknown` 或省略，會顯示來源未標明。不可將自編例句標為來源例句。字典連結依詞彙建立並在讀者點擊時連線，離線仍可閱讀筆記內的內容。
 
-`quiz` 的每筆為 `{ "question": "", "answer": "", "choices": ["..."], "correct_index": 0 }`；choices 可省略以提供自由作答；correct_index 為可選的零起始正解索引，沒有提供時不自動判對錯，顯示參考答案供自行核對。`diagrams` 是陣列，每筆使用：
+第一版不產生學習測驗；舊資料中的 `quiz` 與 `memory.quiz` 仍會驗證格式，但不輸出至筆記。`diagrams` 是陣列，每筆使用：
 
 ```json
 {"type":"flow|causal|timeline|concept|data|hierarchy","title":"","items":[{"label":"","value":12,"note":"","parent":"父節點"}]}
@@ -14,7 +14,7 @@
 
 流程、因果與時間軸依 items 順序排列。概念圖第一個項目為中心。資料圖只接受有限數字 `value`，正負值分別位於零軸兩側。階層圖每個 `label` 唯一，根節點省略 `parent`，其他節點的 `parent` 必須引用存在的 label，不可循環。
 
-V1 相容區塊可選：`compare`（`title`、`headers`、等欄數的 `rows`）、`facts`（`label`、`value`、可選 `note`）、`concepts`（`term`、`plain`、`example`、可選 `tag`）、`memory`（可選 `analogy` 及 `quiz`，每題 `q`、`a`）、`actions`（字串陣列）。`sections` 可加 `bullets` 字串陣列；沒有資料就省略整個欄位。
+V1 相容區塊可選：`compare`（`title`、`headers`、等欄數的 `rows`）、`facts`（`label`、`value`、可選 `note`）、`concepts`（`term`、`plain`、`example`、可選 `tag`）、`memory`（可選 `analogy`；舊 `quiz` 不輸出）、`actions`（字串陣列）。`sections` 可加 `bullets` 字串陣列；沒有資料就省略整個欄位。
 
 V1 `diagram` 可提供 `title` 與 `steps`（每筆 `title`、可選 `sub`、`tone`），會以有方向的流程圖呈現；tone 可為 neutral、bad、mid、good。
 

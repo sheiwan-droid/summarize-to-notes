@@ -4,7 +4,7 @@
 
 ## 建議版本：0.1.0 預覽版
 
-Summarize to Notes V2 將文字與可讀文件整理成互動 HTML 筆記，提供分層閱讀、六種圖解、單字與記憶測驗、原文查閱及三種列印範圍。完整且獲准保存的原文由 Python 直接合併。
+Summarize to Notes V2 將文字與可讀文件整理成互動 HTML 筆記，提供分層閱讀、六種圖解、單字、原文查閱及列印筆記。完整且獲准保存的原文由 Python 直接合併。
 
 交付內容包含標準 Agent Skill、Codex／Claude Code Plugin、本機 marketplace 範例、ChatGPT Project 指示、示範筆記及測試報告。安裝方式與相依條件見 INSTALLATION.md；Project 共用來源並不等同安裝 Skill。
 

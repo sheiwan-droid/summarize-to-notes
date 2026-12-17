@@ -36,7 +36,7 @@ class PluginPackageTests(unittest.TestCase):
                                   str(extracted / 'examples' / 'demo-content.json'), str(result)],
                                  capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stderr)
-            self.assertIn('互動式記憶測驗', result.read_text(encoding='utf-8'))
+            self.assertNotIn('互動式記憶測驗', result.read_text(encoding='utf-8'))
 
     def test_refuses_to_overwrite_nonempty_output(self):
         with tempfile.TemporaryDirectory() as td:

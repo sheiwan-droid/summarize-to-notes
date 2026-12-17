@@ -2,7 +2,7 @@ const fs = require('fs');
 const vm = require('vm');
 const assert = require('assert');
 const html = fs.readFileSync(process.argv[2], 'utf8');
-const code = html.slice(html.indexOf('let speechRequest=0;'), html.indexOf("document.querySelectorAll('.check-answer')"));
+const code = html.slice(html.indexOf('let speechRequest=0;'), html.indexOf("let printDetails="));
 assert(code.includes('voiceschanged'), 'speech handler missing');
 
 function harness(initial) {

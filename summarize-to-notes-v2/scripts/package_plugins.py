@@ -29,7 +29,7 @@ def build(output):
     shutil.copy2(ROOT / 'requirements-podcast-asr.txt', skill / 'requirements-podcast-asr.txt')
     (plugin / 'README.md').write_text(
         '# Summarize to Notes V2 Plugin\n\n'
-        '此 Plugin 以單一 Skill 產生可離線閱讀的互動式 HTML 筆記，包含分層閱讀、圖表、單字、測驗、原文查閱與列印。'
+        '此 Plugin 以單一 Skill 產生可離線閱讀的互動式 HTML 筆記，包含分層閱讀、圖表、單字、原文查閱與列印。'
         '使用時依來源權限決定是否附加完整原文，並以 Python 3 執行內附產生器。\n\n'
         'Skill 的說明與執行資源位於 `skills/summarize-to-notes-v2/`。\n', encoding='utf-8')
     for directory in ('references', 'scripts', 'examples'):

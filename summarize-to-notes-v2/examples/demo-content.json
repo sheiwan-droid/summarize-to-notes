@@ -6,31 +6,201 @@
   "source_lang": "en",
   "default_mode": "study",
   "one_liner": "與其反覆閱讀，**主動從記憶提取**更能鞏固學習。",
-  "key_points": ["先理解架構，再練習回想。", "間隔複習比一次讀很久可靠。", "答錯是找出缺口的訊號。"],
+  "key_points": [
+    "先理解架構，再練習回想。",
+    "間隔複習比一次讀很久可靠。",
+    "答錯是找出缺口的訊號。"
+  ],
   "sections": [
-    {"id":"recall","heading":"為何有效","body":["回想會迫使大腦重建線索，而不是只辨識眼前文字。", "把問題拆小，立即核對答案，可降低挫折並改善下一次練習。"]},
-    {"id":"practice","heading":"如何練習","body":["讀完一段後先關閉資料，寫下三個重點。", "隔天再做一次，將答不出的內容排入下一輪。"]}
+    {
+      "id": "recall",
+      "heading": "為何有效",
+      "body": [
+        "回想會迫使大腦重建線索，而不是只辨識眼前文字。",
+        "把問題拆小，立即核對答案，可降低挫折並改善下一次練習。"
+      ]
+    },
+    {
+      "id": "practice",
+      "heading": "如何練習",
+      "body": [
+        "讀完一段後先關閉資料，寫下三個重點。",
+        "隔天再做一次，將答不出的內容排入下一輪。"
+      ]
+    }
   ],
   "diagrams": [
-    {"type":"flow","title":"練習流程圖","items":[{"label":"閱讀","note":"建立理解"},{"label":"遮住內容","note":"主動回想"},{"label":"核對","note":"修正缺口"}]},
-    {"type":"causal","title":"因果圖","items":[{"label":"主動提取"},{"label":"發現缺口"},{"label":"針對性複習"},{"label":"長期記憶"}]},
-    {"type":"timeline","title":"時間軸","items":[{"label":"當天","note":"首次回想"},{"label":"第 1 天","note":"間隔複習"},{"label":"第 7 天","note":"再測驗"}]},
-    {"type":"concept","title":"概念圖","items":[{"label":"主動回想"},{"label":"提問"},{"label":"間隔"},{"label":"回饋"}]},
-    {"type":"data","title":"示範數據圖表","items":[{"label":"首次正確","value":45},{"label":"第二次正確","value":72},{"label":"第三次正確","value":88},{"label":"負值示例","value":-20}]},
-    {"type":"hierarchy","title":"階層圖","items":[{"label":"學習策略"},{"parent":"學習策略","label":"理解架構"},{"parent":"學習策略","label":"回想測驗"},{"parent":"回想測驗","label":"間隔安排"}]}
+    {
+      "type": "flow",
+      "title": "練習流程圖",
+      "items": [
+        {
+          "label": "閱讀",
+          "note": "建立理解"
+        },
+        {
+          "label": "遮住內容",
+          "note": "主動回想"
+        },
+        {
+          "label": "核對",
+          "note": "修正缺口"
+        }
+      ]
+    },
+    {
+      "type": "causal",
+      "title": "因果圖",
+      "items": [
+        {
+          "label": "主動提取"
+        },
+        {
+          "label": "發現缺口"
+        },
+        {
+          "label": "針對性複習"
+        },
+        {
+          "label": "長期記憶"
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "時間軸",
+      "items": [
+        {
+          "label": "當天",
+          "note": "首次回想"
+        },
+        {
+          "label": "第 1 天",
+          "note": "間隔複習"
+        },
+        {
+          "label": "第 7 天",
+          "note": "再測驗"
+        }
+      ]
+    },
+    {
+      "type": "concept",
+      "title": "概念圖",
+      "items": [
+        {
+          "label": "主動回想"
+        },
+        {
+          "label": "提問"
+        },
+        {
+          "label": "間隔"
+        },
+        {
+          "label": "回饋"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "title": "示範數據圖表",
+      "items": [
+        {
+          "label": "首次正確",
+          "value": 45
+        },
+        {
+          "label": "第二次正確",
+          "value": 72
+        },
+        {
+          "label": "第三次正確",
+          "value": 88
+        },
+        {
+          "label": "負值示例",
+          "value": -20
+        }
+      ]
+    },
+    {
+      "type": "hierarchy",
+      "title": "階層圖",
+      "items": [
+        {
+          "label": "學習策略"
+        },
+        {
+          "parent": "學習策略",
+          "label": "理解架構"
+        },
+        {
+          "parent": "學習策略",
+          "label": "回想測驗"
+        },
+        {
+          "parent": "回想測驗",
+          "label": "間隔安排"
+        }
+      ]
+    }
   ],
-  "compare": {"title":"閱讀與回想","headers":["方式","作用"],"rows":[["閱讀","建立理解"],["回想","檢查記憶"]]},
-  "facts": [{"label":"示範次數","value":"3 次","note":"僅為示範資料"}],
-  "concepts": [{"term":"主動回想","tag":"active recall","plain":"不看資料，從記憶中提取資訊。","example":"闔上書後說明重點。"}],
-  "memory": {"analogy":"回想像練習從抽屜取出工具。","quiz":[{"q":"回想前應做什麼？","a":"先理解內容，再遮住資料。"}]},
-  "actions": ["讀完一段後寫下三個重點。"],
+  "compare": {
+    "title": "閱讀與回想",
+    "headers": [
+      "方式",
+      "作用"
+    ],
+    "rows": [
+      [
+        "閱讀",
+        "建立理解"
+      ],
+      [
+        "回想",
+        "檢查記憶"
+      ]
+    ]
+  },
+  "facts": [
+    {
+      "label": "示範次數",
+      "value": "3 次",
+      "note": "僅為示範資料"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "主動回想",
+      "tag": "active recall",
+      "plain": "不看資料，從記憶中提取資訊。",
+      "example": "闔上書後說明重點。"
+    }
+  ],
+  "memory": {
+    "analogy": "回想像練習從抽屜取出工具。"
+  },
+  "actions": [
+    "讀完一段後寫下三個重點。"
+  ],
   "vocab": [
-    {"en":"retrieval practice","ja":"想起練習","ja_reading":"おもいだしれんしゅう","zh":"提取練習","detail_zh":"從記憶中主動取回資訊的練習。","example":"Retrieval practice reveals gaps."},
-    {"en":"spacing","ja":"間隔","ja_reading":"かんかく","zh":"間隔複習","detail_zh":"將練習分散在不同時間點。","example":"Spacing supports durable learning."}
-  ],
-  "quiz": [
-    {"question":"為何不是只重讀？","choices":["重讀會顯示缺口","回想能測出是否真的記得","兩者沒有差異"],"correct_index":1,"answer":"回想要求從記憶提取，因此能測出缺口並強化提取路徑。"},
-    {"question":"什麼時候安排下一次練習？","answer":"在遺忘一部分、但仍能重新取回前安排；可從隔天開始。"}
+    {
+      "en": "retrieval practice",
+      "ja": "想起練習",
+      "ja_reading": "おもいだしれんしゅう",
+      "zh": "提取練習",
+      "detail_zh": "從記憶中主動取回資訊的練習。",
+      "example": "Retrieval practice reveals gaps."
+    },
+    {
+      "en": "spacing",
+      "ja": "間隔",
+      "ja_reading": "かんかく",
+      "zh": "間隔複習",
+      "detail_zh": "將練習分散在不同時間點。",
+      "example": "Spacing supports durable learning."
+    }
   ],
   "original_text": "Active recall asks learners to retrieve information without looking at the source.\n\nSpacing distributes practice across time.",
   "original_status": "本示範附的是可保存的練習文字。"
