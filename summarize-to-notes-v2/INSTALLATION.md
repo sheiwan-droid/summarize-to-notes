@@ -1,20 +1,24 @@
 # 安裝方式與驗證狀態
 
-第一版採 ZIP 手動安裝。產生器需要 Python 3，且僅使用標準函式庫；此方式不需要 Node.js、npm 或 npx。
+第一版採 ZIP 手動安裝。基本 HTML 產生器需要 Python 3 並使用標準函式庫；PDF、Word、Excel、Podcast 等來源處理可能需要 `requirements.txt` 中的套件，選用本機 Podcast 語音辨識另需 `requirements-podcast-asr.txt` 與模型。ZIP 手動安裝不需要 Node.js、npm 或 npx。
 
 ## Codex：手動解壓 Skill ZIP
 
-將 `summarize-to-notes-v2-skill.zip` 解壓到目標專案的 `.agents/skills/`，完成後應有 `.agents/skills/summarize-to-notes-v2/SKILL.md`。請先確認沒有同名資料夾，以免覆蓋；更新時先自行備份舊版，移除時刪除這個 Skill 資料夾。重新載入 Codex 後以 `$summarize-to-notes-v2` 呼叫。亦可經使用者明確授權安裝至個人 Codex `~/.codex/skills/`；本機已依使用者授權安裝，並在新工作階段成功呼叫。
+將 `summarize-to-notes-v2-skill.zip` 解壓到目標專案的 `.agents/skills/`，完成後應有 `.agents/skills/summarize-to-notes-v2/SKILL.md`。請先確認沒有同名資料夾，以免覆蓋；更新時先自行備份舊版，移除時刪除這個 Skill 資料夾。重新載入 Codex 後以 `$summarize-to-notes-v2` 呼叫。亦可經使用者明確授權安裝至個人 Codex `~/.codex/skills/`；先前版本曾依使用者授權安裝並呼叫；更新後 ZIP 不能因此視為已更新或完成呼叫驗證。
 
 ## ChatGPT：上傳 Plugin ZIP
 
-在 ChatGPT 網頁版開啟 Plugins → Add → Upload plugin archive，上傳 `summarize-to-notes-v2-plugin.zip`，在 Plugin 詳細頁選 Connect，再以 Try in chat 開始使用。本帳號已實測上傳、安裝和新對話 Python 產生筆記；範圍與限制見 [TEST_REPORT.md](TEST_REPORT.md)。帳號權限、掃描結果與 Python 執行能力可能不同。完整交付 ZIP 與 Skill ZIP 不是此步驟的 Plugin ZIP。
+在 ChatGPT 網頁版開啟 Plugins → Add → Upload plugin archive，上傳 `summarize-to-notes-v2-plugin.zip`，在 Plugin 詳細頁選 Connect，再以 Try in chat 開始使用。先前版本曾在本帳號實測上傳、安裝和新對話產生筆記；新版 ZIP 仍需分別驗證。範圍與限制見 [TEST_REPORT.md](TEST_REPORT.md)。帳號權限、掃描結果與 Python 執行能力可能不同。完整交付 ZIP 與 Skill ZIP 不是此步驟的 Plugin ZIP。
 
 ## 後續項目
 
-GitHub 遠端發布、npx 安裝、Claude Code 與 Claude Desktop 驗收留待後續。以下舊有資訊保留供參考，非第一版完成條件。使用 npx 的方式另需 Node.js 22.20 以上。詳見 [skills CLI](https://github.com/vercel-labs/skills)。
+GitHub 遠端發布及 npx 安裝留待後續。Claude Code、Claude 網頁版及 Desktop 的安裝與實際呼叫須分別驗證，不能以其他產品的測試代替。以下舊有資訊保留供參考，非第一版完成條件。使用 npx 的方式另需 Node.js 22.20 以上。詳見 [skills CLI](https://github.com/vercel-labs/skills)。
 
 Windows 使用完整 ZIP 時，建議解壓至較短的路徑；部分深層暫存目錄可能因路徑長度限制而無法完整解壓。
+
+## Claude 網頁版與 Desktop：Skill ZIP
+
+依 [Claude 官方自訂 Skill 說明](https://support.claude.com/en/articles/12512180-use-skills-in-claude)，支援的介面可在 Plugins → Add → Upload plugin 上傳包含 Skill 資料夾的 ZIP；舊介面可能是 Customize → Skills → Upload a skill。不同產品、帳號及方案的入口、執行與檔案權限可能不同。`summarize-to-notes-v2-skill.zip` 的根目錄是 Skill 資料夾，符合官方描述的封裝結構；本版本尚未完成 Claude 上傳、發現、呼叫及 HTML 產生的實測，不能宣稱已支援。
 
 ## 本機開發版
 

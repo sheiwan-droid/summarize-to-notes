@@ -34,4 +34,4 @@ python -m unittest discover -s .\tests -v
 
 ## 交付與發布狀態
 
-完整 ZIP 包含本 Skill、安裝文件、測試、示範、ChatGPT Project 資源及 Plugin ZIP。發布前審閱內容與已知限制見 [RELEASE_DRAFT.md](RELEASE_DRAFT.md)；公開發布、授權條款和個人 Codex 安裝尚未決定。
+完整交付 ZIP 包含本 Skill、安裝文件、測試、示範、ChatGPT Project 資源及 `dist/` 內的 Skill ZIP 與 Plugin ZIP。最新版跨平台的實測與未完成項目見 [ISSUE_19_VERIFICATION.md](ISSUE_19_VERIFICATION.md)。發布前審閱內容與已知限制見 [RELEASE_DRAFT.md](RELEASE_DRAFT.md)；公開發布、授權條款和個人 Codex 安裝尚未決定。

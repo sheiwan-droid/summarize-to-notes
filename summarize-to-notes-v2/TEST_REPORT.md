@@ -1,5 +1,10 @@
 # 測試報告
 
+## Issue #19（2026-12-17，進行中）
+
+- 57 項自動化測試通過，完整交付包含 Skill ZIP 與 Plugin ZIP；隔離 Codex 已以 Skill 名稱實際呼叫並產生 HTML。
+- 新版 ChatGPT Plugin 實際上傳與呼叫待驗證；Claude 因帳號與環境限制未測。詳見 [ISSUE_19_VERIFICATION.md](ISSUE_19_VERIFICATION.md)。
+
 ## Issue #18（2026-12-17）
 
 - 第一版不輸出學習測驗；54 項自動化測試通過，含舊測驗欄位不輸出的回歸測試。
